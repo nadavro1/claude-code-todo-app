@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: red;
+            margin-bottom: 24px;
+        }
+
+        .list-wrapper {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            background: #f8f9ff;
+            border-left: 4px solid #6c63ff;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        ul li:hover {
+            background: #ede9ff;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-row input:focus {
+            border-color: #6c63ff;
+        }
+
+        .input-row button {
+            padding: 10px 18px;
+            background: #6c63ff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .input-row button:hover {
+            background: #574fd6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>My To-Do App</h1>
+    <div class="input-row">
+        <input type="text" id="newItem" placeholder="Add a new task…">
+        <button onclick="addItem()">Add</button>
+    </div>
+    <div class="list-wrapper">
+        <ul>
+            <li>Buy groceries</li>
+            <li>Walk the dog</li>
+            <li>Read a book</li>
+        </ul>
+    </div>
+    </div>
+    <script>
+        function addItem() {
+            const input = document.getElementById('newItem');
+            const value = input.value.trim();
+            if (!value) return;
+            const li = document.createElement('li');
+            li.textContent = value;
+            document.querySelector('ul').appendChild(li);
+            input.value = '';
+        }
+
+        document.getElementById('newItem').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') addItem();
+        });
+    </script>
+</body>
+</html>
