@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do App | Claude Project</title>
+    <title>Today's Tasks</title>
     <style>
         * {
             box-sizing: border-box;
@@ -30,7 +30,7 @@
 
         h1 {
             font-size: 1.8rem;
-            color: green;
+            color: #FF0000;
             margin-bottom: 24px;
         }
 
@@ -141,6 +141,13 @@
             li.appendChild(btn);
             document.querySelector('ul').appendChild(li);
             input.value = '';
+        }
+
+        /**
+         * Removes all todo items from the list.
+         */
+        function clearAllTodos() {
+            document.querySelector('ul').innerHTML = '';
         }
 
         document.getElementById('newItem').addEventListener('keydown', function(e) {

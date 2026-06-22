@@ -1,0 +1,25 @@
+{
+  "theme": "dark",
+  "effortLevel": "high",
+  "permissions": {
+    "allow": [
+      "Bash(git *)"
+    ],
+    "deny": [
+      "Bash(rm *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d=''; process.stdin.on('data',c=>d+=c); process.stdin.on('end',()=>{const j=JSON.parse(d); const ts=new Date().toLocaleString(); const fp=require('path').basename(j.tool_input.file_path); require('fs').appendFileSync('.claude/edit-log.txt','['+ts+'] Edited: '+fp+'\\n');})\""
+          }
+        ]
+      }
+    ]
+  }
+}
