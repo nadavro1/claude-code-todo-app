@@ -55,10 +55,27 @@
             color: #333;
             font-size: 1rem;
             transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         ul li:hover {
             background: #ede9ff;
+        }
+
+        ul li button.delete {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        ul li button.delete:hover {
+            color: #e55;
         }
 
         .input-row {
@@ -104,9 +121,9 @@
     </div>
     <div class="list-wrapper">
         <ul>
-            <li>Buy groceries</li>
-            <li>Walk the dog</li>
-            <li>Read a book</li>
+            <li>Buy groceries<button class="delete" onclick="this.parentElement.remove()">✕</button></li>
+            <li>Walk the dog<button class="delete" onclick="this.parentElement.remove()">✕</button></li>
+            <li>Read a book<button class="delete" onclick="this.parentElement.remove()">✕</button></li>
         </ul>
     </div>
     </div>
@@ -117,6 +134,11 @@
             if (!value) return;
             const li = document.createElement('li');
             li.textContent = value;
+            const btn = document.createElement('button');
+            btn.className = 'delete';
+            btn.textContent = '✕';
+            btn.onclick = () => li.remove();
+            li.appendChild(btn);
             document.querySelector('ul').appendChild(li);
             input.value = '';
         }
